@@ -1,0 +1,66 @@
+# ===== OS =====
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ===== Editor / IDE =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+
+# ===== Logs =====
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ===== Environment / Secrets =====
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+secrets/
+credentials.json
+
+# ===== Dependencies (将来のビルドツール導入に備えて) =====
+node_modules/
+vendor/
+
+# ===== Build / Cache =====
+dist/
+build/
+.cache/
+.parcel-cache/
+.temp/
+.tmp/
+
+# ===== Working files (制作過程の作業ファイル) =====
+*.psd
+*.ai
+*.sketch
+*.xd
+*.fig
+_draft/
+_wip/
+_original/
+*.bak
+*.backup
+
+# ===== Archive =====
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# ===== Deployment =====
+.vercel
+.netlify
+.cloudflare/

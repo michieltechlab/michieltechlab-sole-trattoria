@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trattoria SOLE | 太陽のように温かいイタリアン</title>
+
+<!-- ===== OGP ===== -->
+<meta property="og:title" content="Trattoria SOLE | 太陽のように温かいイタリアン">
+<meta property="og:description" content="東京駅徒歩3分。南イタリアの陽気さと温もりをそのまま届ける本格トラットリア。">
+<meta property="og:image" content="images/hero.jpg">
+<meta property="og:type" content="website">
+
+<!-- ===== FAVICON ===== -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☀️</text></svg>">
+
+<!-- ===== FONTS ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,700&family=Caprasimo&family=Abril+Fatface&family=Klee+One:wght@400;600&family=RocknRoll+One&display=swap" rel="stylesheet">
+
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --terracotta: #c66442;
+  --terracotta-deep: #a34a2c;
+  --saffron: #e8a838;
+  --saffron-deep: #d4901e;
+  --olive: #6b7c3f;
+  --olive-deep: #4e5c2a;
+  --tomato: #a8341c;
+  --tomato-deep: #7d2412;
+  --papyrus: #f3e8d0;
+  --papyrus-deep: #e8d7b0;
+  --cream: #faf1dc;
+  --ink: #3a2418;
+  --ink-soft: #5a3a28;
+  --gold: #c89b3c;
+
+  --font-display: 'Caprasimo', 'Abril Fatface', serif;
+  --font-serif: 'Fraunces', serif;
+  --font-jp: 'Klee One', 'RocknRoll One', serif;
+  --font-jp-alt: 'RocknRoll One', serif;
+
+  --max-w: 1120px;
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-jp);
+  background: var(--papyrus);
+  color: var(--ink);
+  line-height: 1.85;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* パピルス質感の背景（全ページ共通） */
+body::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 1;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(198,100,66,0.06) 0%, transparent 40%),
+    radial-gradient(circle at 85% 70%, rgba(232,168,56,0.08) 0%, transparent 45%),
+    radial-gradient(circle at 50% 90%, rgba(107,124,63,0.05) 0%, transparent 40%);
+}
+
+/* 紙のグレインノイズ */
+body::after {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 2;
+  opacity: 0.35; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.23 0 0 0 0 0.14 0 0 0 0 0.09 0 0 0 0.22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; height: auto; display: block; }
+ul { list-style: none; }
+
+/* ===== UTILITY ===== */
+.container { max-width: var(--max-w); margin: 0 auto; padding: 0 32px; position: relative; z-index: 3; }
+.section { padding: 120px 24px; position: relative; z-index: 3; }
+
+.eyebrow {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 15px;
+  letter-spacing: 6px;
+  color: var(--tomato);
+  text-transform: uppercase;
+  display: inline-flex; align-items: center; gap: 14px;
+  margin-bottom: 14px;
+}
+.eyebrow::before, .eyebrow::after {
+  content: '✦'; font-size: 11px; color: var(--saffron-deep);
+}
+
+.display-title {
+  font-family: var(--font-display);
+  font-size: clamp(42px, 6.5vw, 84px);
+  line-height: 0.95;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+.display-title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 700;
+  color: var(--tomato);
+}
+
+.jp-title {
+  font-family: var(--font-jp-alt);
+  font-size: clamp(22px, 2.6vw, 30px);
+  color: var(--ink-soft);
+  letter-spacing: 0.15em;
+  margin-bottom: 32px;
+  position: relative; display: inline-block;
+}
+.jp-title::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -10px;
+  height: 6px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6'><path d='M0,3 Q25,0 50,3 T100,3' fill='none' stroke='%23c66442' stroke-width='1.5'/></svg>");
+  background-repeat: repeat-x;
+  background-size: 100px 6px;
+}
+
+.ornament {
+  display: flex; align-items: center; justify-content: center;
+  gap: 14px; margin: 24px 0;
+  color: var(--terracotta);
+}
+.ornament-line {
+  flex: 0 0 60px; height: 1px; background: currentColor; position: relative;
+}
+.ornament-line::before, .ornament-line::after {
+  content: ''; position: absolute; top: 50%; width: 4px; height: 4px;
+  border-radius: 50%; background: currentColor; transform: translateY(-50%);
+}
+.ornament-line::before { left: -6px; }
+.ornament-line::after { right: -6px; }
+.ornament-star { font-size: 14px; color: var(--saffron-deep); }
+
+/* ===== FADE-IN ===== */
+.fade-in { opacity: 0; transform: translateY(28px); transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* ===== HEADER ===== */
+.header {
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+  padding: 16px 0;
+  background: rgba(243, 232, 208, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(198, 100, 66, 0.25);
+  transition: padding 0.3s;
+}
+.header.scrolled { padding: 10px 0; background: rgba(243, 232, 208, 0.98); }
+.header-inner {
+  max-width: var(--max-w); margin: 0 auto; padding: 0 32px; width: 100%;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo {
+  font-family: var(--font-display);
+  font-size: 32px;
+  color: var(--tomato);
+  letter-spacing: 0.04em;
+  display: flex; align-items: center; gap: 8px;
+  line-height: 1;
+}
+.logo .sun {
+  display: inline-block;
+  width: 24px; height: 24px;
+  background: radial-gradient(circle, var(--saffron) 40%, var(--saffron-deep) 70%);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px var(--papyrus),
+    0 0 0 3px var(--saffron-deep);
+  animation: spin 22s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.nav-links { display: flex; gap: 32px; }
+.nav-links a {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--ink-soft);
+  letter-spacing: 0.04em;
+  position: relative;
+  transition: color 0.3s;
+}
+.nav-links a::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -6px;
+  height: 2px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 4'><path d='M0,2 Q12.5,0 25,2 T50,2' fill='none' stroke='%23a8341c' stroke-width='1.5'/></svg>");
+  background-size: 50px 4px; background-repeat: repeat-x;
+  transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease;
+}
+.nav-links a:hover { color: var(--tomato); }
+.nav-links a:hover::after { transform: scaleX(1); }
+
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: pointer; background: none; border: none; padding: 8px;
+}
+.hamburger span {
+  display: block; width: 26px; height: 2px;
+  background: var(--tomato); transition: all 0.3s;
+}
+.hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+/* Mobile Nav */
+.mobile-nav {
+  position: fixed; top: 0; right: -100%; width: 280px; height: 100vh;
+  background: var(--papyrus-deep); z-index: 99; padding: 110px 36px;
+  transition: right 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  border-left: 4px double var(--terracotta);
+}
+.mobile-nav.open { right: 0; }
+.mobile-nav a {
+  display: block; padding: 16px 0; font-size: 17px;
+  font-family: var(--font-serif); font-style: italic;
+  color: var(--ink-soft); border-bottom: 1px dashed rgba(198,100,66,0.4);
+  transition: color 0.3s, padding-left 0.3s;
+}
+.mobile-nav a:hover { color: var(--tomato); padding-left: 8px; }
+.mobile-overlay {
+  position: fixed; inset: 0; background: rgba(58,36,24,0.45); z-index: 98;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+.mobile-overlay.show { opacity: 1; pointer-events: auto; }
+
+/* ===== HERO ===== */
+.hero {
+  position: relative; min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 140px 24px 100px;
+  overflow: hidden;
+  background: var(--cream);
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 1;
+  background: url('images/hero.jpg') center/cover no-repeat;
+  filter: sepia(0.3) saturate(1.2) contrast(0.95) brightness(0.95);
+}
+.hero-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at center, rgba(243,232,208,0) 40%, rgba(243,232,208,0.55) 95%),
+    linear-gradient(180deg, rgba(58,36,24,0.12) 0%, rgba(58,36,24,0.08) 50%, rgba(243,232,208,0.55) 100%);
+}
+
+/* ヴィンテージポスターの額縁 */
+.hero-frame {
+  position: relative; z-index: 3;
+  max-width: 900px; width: 100%;
+  padding: 64px 48px;
+  text-align: center;
+  background: rgba(250, 241, 220, 0.7);
+  border: 2px solid var(--terracotta);
+  box-shadow:
+    0 0 0 4px var(--papyrus),
+    0 0 0 6px var(--terracotta),
+    0 40px 80px -30px rgba(58,36,24,0.3);
+}
+.hero-frame::before, .hero-frame::after {
+  content: ''; position: absolute;
+  width: 40px; height: 40px;
+  border: 2px solid var(--tomato);
+}
+.hero-frame::before { top: -12px; left: -12px; border-right: none; border-bottom: none; }
+.hero-frame::after { bottom: -12px; right: -12px; border-left: none; border-top: none; }
+
+.hero-ribbon {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-style: italic; font-weight: 700;
+  font-size: 13px; letter-spacing: 0.4em;
+  color: var(--papyrus);
+  background: var(--tomato);
+  padding: 8px 32px;
+  position: relative;
+  margin-bottom: 28px;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%);
+  text-transform: uppercase;
+}
+
+.hero-ita {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(14px, 1.4vw, 18px);
+  letter-spacing: 0.3em;
+  color: var(--terracotta-deep);
+  margin-bottom: 8px;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(68px, 13vw, 180px);
+  line-height: 0.85;
+  color: var(--tomato);
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+  text-shadow: 3px 3px 0 var(--saffron);
+  position: relative;
+  animation: sway 6s ease-in-out infinite;
+}
+@keyframes sway {
+  0%, 100% { transform: rotate(-0.5deg); }
+  50% { transform: rotate(0.5deg); }
+}
+
+.hero-ita-small {
+  font-family: var(--font-serif);
+  font-style: italic; font-weight: 400;
+  font-size: clamp(16px, 1.6vw, 20px);
+  color: var(--olive-deep);
+  margin-bottom: 22px;
+  letter-spacing: 0.08em;
+}
+
+.hero-ja {
+  font-family: var(--font-jp);
+  font-size: clamp(15px, 1.7vw, 18px);
+  color: var(--ink-soft);
+  letter-spacing: 0.2em;
+  margin-bottom: 36px;
+  line-height: 1.9;
+}
+
+.btn-hero {
+  display: inline-flex; align-items: center; gap: 14px;
+  padding: 18px 44px;
+  font-family: var(--font-serif); font-style: italic; font-weight: 700;
+  font-size: 15px; letter-spacing: 0.3em;
+  color: var(--papyrus);
+  background: var(--olive);
+  border: 2px solid var(--olive-deep);
+  box-shadow: 4px 4px 0 var(--olive-deep);
+  transition: all 0.2s;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.btn-hero:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--olive-deep);
+  background: var(--olive-deep);
+}
+.btn-hero::before { content: '☀'; color: var(--saffron); font-size: 18px; }
+
+/* 波うつ帯 */
+.hero-wave {
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: 4;
+  height: 60px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 60' preserveAspectRatio='none'><path d='M0,30 Q150,0 300,30 T600,30 T900,30 T1200,30 L1200,60 L0,60 Z' fill='%23f3e8d0'/></svg>");
+  background-size: 100% 100%;
+}
+
+/* 太陽装飾 */
+.hero-sun {
+  position: absolute;
+  top: 12%; right: 8%;
+  width: clamp(80px, 12vw, 140px); height: clamp(80px, 12vw, 140px);
+  z-index: 2;
+  animation: spin 60s linear infinite;
+  opacity: 0.85;
+}
+
+/* ===== CONCEPT ===== */
+.concept {
+  background: var(--cream);
+  padding: 140px 24px;
+  position: relative;
+}
+.concept-grid {
+  display: grid; grid-template-columns: 1.1fr 1fr; gap: 80px;
+  align-items: center;
+}
+.concept-img-wrap {
+  position: relative;
+}
+.concept-img {
+  position: relative;
+  border: 6px solid var(--papyrus);
+  box-shadow:
+    0 0 0 2px var(--terracotta),
+    20px 20px 0 -2px var(--saffron),
+    40px 40px 0 -4px var(--olive);
+  overflow: hidden;
+  transform: rotate(-2deg);
+  transition: transform 0.5s;
+}
+.concept-img:hover { transform: rotate(0deg) scale(1.02); }
+.concept-img img {
+  width: 100%; height: 520px; object-fit: cover;
+  filter: sepia(0.15) saturate(1.15);
+}
+.concept-sticker {
+  position: absolute;
+  bottom: -30px; left: -30px;
+  width: 140px; height: 140px;
+  background: var(--tomato);
+  color: var(--papyrus);
+  border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  transform: rotate(-15deg);
+  box-shadow: 0 10px 30px -5px rgba(58,36,24,0.4);
+  animation: bounce 3s ease-in-out infinite;
+  text-align: center;
+  padding: 10px;
+  border: 3px dashed var(--papyrus);
+  z-index: 2;
+}
+@keyframes bounce {
+  0%, 100% { transform: rotate(-15deg) translateY(0); }
+  50% { transform: rotate(-12deg) translateY(-8px); }
+}
+.concept-sticker .big { font-size: 22px; line-height: 1; margin-bottom: 4px; }
+.concept-sticker .small { font-family: var(--font-serif); font-style: italic; font-size: 10px; letter-spacing: 0.15em; }
+
+.concept-text h3 {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.5vw, 58px);
+  line-height: 1.05;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.concept-text h3 em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--terracotta);
+}
+.concept-subtitle {
+  font-family: var(--font-jp-alt);
+  font-size: 18px;
+  color: var(--ink-soft);
+  letter-spacing: 0.18em;
+  margin-bottom: 28px;
+  padding-bottom: 24px;
+  border-bottom: 1px dashed var(--terracotta);
+}
+.concept-text p {
+  font-size: 15px;
+  color: var(--ink-soft);
+  line-height: 2;
+  margin-bottom: 18px;
+}
+.concept-signature {
+  margin-top: 32px;
+  font-family: var(--font-serif); font-style: italic;
+  color: var(--olive-deep);
+  font-size: 14px;
+  letter-spacing: 0.15em;
+  display: flex; align-items: center; gap: 10px;
+}
+.concept-signature::before {
+  content: '—'; color: var(--terracotta);
+}
+
+/* ===== MENU ===== */
+.menu {
+  background: linear-gradient(180deg, var(--papyrus) 0%, var(--papyrus-deep) 100%);
+  padding: 140px 24px 120px;
+  position: relative;
+  overflow: hidden;
+}
+.menu::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'><g fill='%23c66442' opacity='0.08'><circle cx='40' cy='40' r='2'/><circle cx='10' cy='10' r='1.5'/><circle cx='70' cy='15' r='1.5'/><circle cx='15' cy='70' r='1.5'/><circle cx='65' cy='65' r='1.5'/></g></svg>");
+  opacity: 0.6; pointer-events: none;
+}
+.menu-header { text-align: center; margin-bottom: 64px; position: relative; z-index: 2; }
+
+.menu-tabs {
+  display: inline-flex;
+  gap: 0;
+  background: var(--papyrus);
+  border: 2px solid var(--terracotta);
+  padding: 6px;
+  margin-top: 32px;
+  box-shadow: 4px 4px 0 var(--terracotta-deep);
+}
+.menu-tab {
+  padding: 12px 36px;
+  background: transparent;
+  border: none;
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all 0.3s;
+  letter-spacing: 0.08em;
+  position: relative;
+}
+.menu-tab.active {
+  background: var(--tomato);
+  color: var(--papyrus);
+}
+.menu-tab:not(.active):hover { color: var(--tomato); }
+
+.menu-panel { display: none; position: relative; z-index: 2; }
+.menu-panel.active {
+  display: block;
+  animation: fadeUp 0.5s ease;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.menu-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+  max-width: 1000px; margin: 0 auto;
+}
+.menu-category {
+  background: var(--papyrus);
+  border: 1px solid var(--terracotta);
+  padding: 40px 36px;
+  position: relative;
+  box-shadow: 0 20px 40px -20px rgba(58,36,24,0.2);
+}
+.menu-category::before {
+  content: ''; position: absolute;
+  top: 8px; left: 8px; right: 8px; bottom: 8px;
+  border: 1px dashed var(--terracotta);
+  pointer-events: none;
+}
+.menu-category-header {
+  text-align: center;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  position: relative;
+}
+.menu-category-header::after {
+  content: '❦'; position: absolute;
+  bottom: -12px; left: 50%; transform: translateX(-50%);
+  background: var(--papyrus);
+  color: var(--saffron-deep);
+  padding: 0 12px;
+  font-size: 18px;
+}
+.menu-category h3 {
+  font-family: var(--font-display);
+  font-size: 32px;
+  color: var(--tomato);
+  margin-bottom: 4px;
+  letter-spacing: 0.02em;
+}
+.menu-category .cat-ja {
+  font-family: var(--font-jp-alt);
+  font-size: 14px;
+  color: var(--ink-soft);
+  letter-spacing: 0.3em;
+}
+
+.menu-item {
+  display: grid; grid-template-columns: 1fr auto;
+  gap: 20px;
+  padding: 14px 0;
+  align-items: baseline;
+  border-bottom: 1px dotted rgba(198,100,66,0.4);
+}
+.menu-item:last-child { border-bottom: none; }
+.menu-item-name {
+  font-family: var(--font-jp);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.menu-item-ita {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 12px;
+  color: var(--terracotta);
+  margin-top: 2px;
+  letter-spacing: 0.05em;
+}
+.menu-item-desc {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-top: 4px;
+  opacity: 0.85;
+}
+.menu-item-price {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--tomato);
+  white-space: nowrap;
+}
+.menu-item-price sup {
+  font-family: var(--font-serif); font-size: 11px;
+  color: var(--ink-soft); vertical-align: super;
+  margin-right: 2px;
+}
+
+/* ===== GALLERY ===== */
+.gallery {
+  background: var(--cream);
+  padding: 140px 24px;
+  position: relative;
+}
+.gallery-header { text-align: center; margin-bottom: 72px; }
+
+.gallery-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+  max-width: 1040px; margin: 0 auto;
+}
+.gallery-item {
+  position: relative;
+  cursor: pointer;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  border: 4px solid var(--papyrus);
+  box-shadow:
+    0 0 0 1px var(--terracotta),
+    0 18px 34px -18px rgba(58,36,24,0.35);
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.gallery-item:nth-child(1) { transform: rotate(-2deg); }
+.gallery-item:nth-child(2) { transform: rotate(1.5deg) translateY(-10px); }
+.gallery-item:nth-child(3) { transform: rotate(-1deg); }
+.gallery-item:nth-child(4) { transform: rotate(1deg); }
+.gallery-item:nth-child(5) { transform: rotate(-1.5deg) translateY(10px); }
+.gallery-item:nth-child(6) { transform: rotate(2deg); }
+
+.gallery-item:hover {
+  transform: rotate(0) scale(1.04) !important;
+  z-index: 5;
+}
+.gallery-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: sepia(0.2) saturate(1.15);
+  transition: filter 0.4s;
+}
+.gallery-item:hover img { filter: sepia(0) saturate(1.25); }
+
+.gallery-item-caption {
+  position: absolute; bottom: 12px; left: 12px; right: 12px;
+  padding: 8px 14px;
+  background: var(--papyrus);
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 12px; color: var(--ink-soft);
+  letter-spacing: 0.1em;
+  text-align: center;
+  border: 1px solid var(--terracotta);
+  opacity: 0; transform: translateY(6px);
+  transition: all 0.3s;
+}
+.gallery-item:hover .gallery-item-caption {
+  opacity: 1; transform: translateY(0);
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed; inset: 0; background: rgba(26,16,10,0.94); z-index: 2000;
+  display: none; align-items: center; justify-content: center; padding: 40px;
+}
+.lightbox.active { display: flex; animation: fadeUp 0.3s ease; }
+.lightbox img {
+  max-width: 90%; max-height: 85vh;
+  border: 6px solid var(--papyrus);
+  box-shadow: 0 0 0 2px var(--terracotta);
+}
+.lightbox-close {
+  position: absolute; top: 24px; right: 32px; font-size: 42px;
+  color: var(--papyrus); cursor: pointer; background: none; border: none;
+  font-family: var(--font-display);
+  transition: transform 0.3s;
+}
+.lightbox-close:hover { transform: rotate(90deg); }
+
+/* ===== ACCESS ===== */
+.access {
+  background: var(--tomato-deep);
+  padding: 140px 24px;
+  color: var(--papyrus);
+  position: relative;
+  overflow: hidden;
+}
+.access::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%23e8a838' stroke-width='0.5' opacity='0.15'><circle cx='60' cy='60' r='50'/><circle cx='60' cy='60' r='35'/><circle cx='60' cy='60' r='20'/></g></svg>");
+  opacity: 0.7;
+}
+.access .eyebrow { color: var(--saffron); }
+.access .eyebrow::before, .access .eyebrow::after { color: var(--saffron); }
+.access .display-title { color: var(--papyrus); }
+.access .display-title em { color: var(--saffron); }
+.access .jp-title { color: var(--papyrus-deep); }
+.access .jp-title::after {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6'><path d='M0,3 Q25,0 50,3 T100,3' fill='none' stroke='%23e8a838' stroke-width='1.5'/></svg>");
+}
+
+.access-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+  align-items: start; margin-top: 64px;
+  position: relative; z-index: 2;
+}
+.access-info dl {
+  display: grid; grid-template-columns: auto 1fr;
+  gap: 16px 28px;
+  padding: 36px;
+  background: rgba(243, 232, 208, 0.08);
+  border: 1px solid rgba(232, 168, 56, 0.4);
+  position: relative;
+}
+.access-info dl::before, .access-info dl::after {
+  content: ''; position: absolute;
+  width: 18px; height: 18px;
+  border: 1px solid var(--saffron);
+}
+.access-info dl::before { top: -9px; left: -9px; border-right: none; border-bottom: none; }
+.access-info dl::after { bottom: -9px; right: -9px; border-left: none; border-top: none; }
+
+.access-info dt {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 13px;
+  color: var(--saffron);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding-top: 2px;
+}
+.access-info dd {
+  font-size: 14px;
+  color: var(--papyrus);
+  line-height: 1.85;
+}
+
+.map-wrapper {
+  height: 100%; min-height: 400px;
+  overflow: hidden;
+  border: 4px solid var(--papyrus);
+  box-shadow: 0 0 0 2px var(--saffron), 20px 20px 0 -4px rgba(232,168,56,0.3);
+  transform: rotate(0.5deg);
+}
+.map-wrapper iframe { width: 100%; height: 100%; border: 0; filter: sepia(0.25) saturate(1.1); }
+
+/* ===== RESERVATION ===== */
+.reserve {
+  background: var(--papyrus);
+  padding: 140px 24px;
+  position: relative;
+}
+.reserve-inner { max-width: 720px; margin: 0 auto; text-align: center; position: relative; z-index: 2; }
+
+.reserve-phone-box {
+  margin: 40px 0;
+  padding: 36px;
+  background: var(--cream);
+  border: 3px double var(--terracotta);
+  position: relative;
+}
+.reserve-phone-box::before {
+  content: 'TELEFONO'; position: absolute;
+  top: -12px; left: 50%; transform: translateX(-50%);
+  background: var(--papyrus);
+  padding: 0 18px;
+  font-family: var(--font-serif); font-style: italic; font-weight: 700;
+  font-size: 12px; letter-spacing: 0.4em;
+  color: var(--terracotta);
+}
+.reserve-phone {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5vw, 48px);
+  color: var(--tomato);
+  line-height: 1;
+  margin: 4px 0;
+  letter-spacing: 0.02em;
+}
+.reserve-phone a { color: inherit; transition: opacity 0.3s; }
+.reserve-phone a:hover { opacity: 0.7; }
+.reserve-phone-note {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-top: 12px;
+}
+
+.reserve-divider {
+  display: flex; align-items: center; justify-content: center;
+  gap: 16px; margin: 40px 0;
+  color: var(--terracotta);
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 13px; letter-spacing: 0.4em;
+}
+.reserve-divider::before, .reserve-divider::after {
+  content: ''; flex: 0 0 80px; height: 1px; background: var(--terracotta);
+}
+
+.reserve-form {
+  text-align: left;
+  display: flex; flex-direction: column; gap: 22px;
+  padding: 44px 40px;
+  background: var(--cream);
+  border: 1px solid var(--terracotta);
+  box-shadow: 6px 6px 0 var(--saffron);
+  position: relative;
+}
+.reserve-form::before {
+  content: '✦'; position: absolute;
+  top: 12px; right: 16px;
+  color: var(--saffron-deep); font-size: 14px;
+}
+.form-group label {
+  display: block;
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 13px;
+  color: var(--tomato);
+  letter-spacing: 0.12em;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; padding: 14px 16px;
+  border: 1px solid var(--terracotta);
+  background: var(--papyrus);
+  font-size: 15px; font-family: var(--font-jp);
+  color: var(--ink);
+  transition: all 0.3s;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  outline: none;
+  border-color: var(--tomato);
+  box-shadow: 3px 3px 0 var(--saffron);
+  transform: translate(-1px, -1px);
+}
+.form-group textarea { height: 110px; resize: vertical; font-family: var(--font-jp); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+.btn-form {
+  margin-top: 8px;
+  padding: 18px;
+  background: var(--tomato);
+  color: var(--papyrus);
+  border: 2px solid var(--tomato-deep);
+  font-family: var(--font-display);
+  font-size: 17px;
+  letter-spacing: 0.25em;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 4px 4px 0 var(--tomato-deep);
+}
+.btn-form:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--tomato-deep);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  padding: 80px 24px 40px;
+  background: var(--ink);
+  color: var(--papyrus-deep);
+  text-align: center;
+  position: relative;
+  border-top: 6px solid var(--tomato);
+}
+.footer::before {
+  content: ''; position: absolute; top: -6px; left: 0; right: 0; height: 6px;
+  background-image: repeating-linear-gradient(90deg,
+    var(--tomato) 0, var(--tomato) 20px,
+    var(--saffron) 20px, var(--saffron) 40px,
+    var(--olive) 40px, var(--olive) 60px);
+}
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 42px;
+  color: var(--saffron);
+  margin-bottom: 6px;
+  letter-spacing: 0.04em;
+}
+.footer-tagline {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 14px;
+  color: var(--terracotta);
+  margin-bottom: 24px;
+  letter-spacing: 0.2em;
+}
+.footer-info {
+  font-size: 13px;
+  color: var(--papyrus-deep);
+  margin-bottom: 4px;
+  opacity: 0.8;
+}
+.footer-ornament {
+  margin: 28px 0 20px;
+  color: var(--saffron);
+  font-size: 16px;
+  letter-spacing: 8px;
+}
+.footer-copy {
+  font-family: var(--font-serif); font-style: italic;
+  font-size: 12px;
+  color: rgba(243, 232, 208, 0.5);
+  margin-top: 16px;
+  letter-spacing: 0.1em;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 960px) {
+  .concept-grid, .access-grid { grid-template-columns: 1fr; gap: 56px; }
+  .concept-img img { height: 420px; }
+  .map-wrapper { min-height: 320px; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .section, .concept, .menu, .gallery, .access, .reserve { padding: 90px 20px; }
+  .hero { padding: 120px 20px 80px; }
+  .menu-grid { grid-template-columns: 1fr; gap: 32px; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .hero-frame { padding: 44px 28px; }
+  .hero-sun { top: 6%; right: 4%; width: 72px; height: 72px; }
+  .form-row { grid-template-columns: 1fr; }
+  .concept-sticker { width: 100px; height: 100px; bottom: -20px; left: -15px; }
+  .concept-sticker .big { font-size: 16px; }
+  .concept-sticker .small { font-size: 9px; }
+  .access-info dl { padding: 28px 20px; grid-template-columns: 1fr; gap: 6px 0; }
+  .access-info dt { padding-top: 12px; }
+  .access-info dt:first-of-type { padding-top: 0; }
+}
+@media (max-width: 420px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+  .menu-tabs { width: 100%; }
+  .menu-tab { flex: 1; padding: 12px 20px; font-size: 14px; }
+  .section, .concept, .menu, .gallery, .access, .reserve { padding: 72px 18px; }
+  .reserve-form { padding: 32px 22px; }
+  .hero-title { text-shadow: 2px 2px 0 var(--saffron); }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header" id="header">
+  <div class="header-inner">
+    <a href="#" class="logo"><span class="sun"></span>SOLE</a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#concept">Concetto</a></li>
+        <li><a href="#menu">Menù</a></li>
+        <li><a href="#gallery">Galleria</a></li>
+        <li><a href="#access">Accesso</a></li>
+        <li><a href="#reservation">Prenota</a></li>
+      </ul>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="メニューを開く">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile -->
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<nav class="mobile-nav" id="mobileNav">
+  <a href="#concept">Concetto / コンセプト</a>
+  <a href="#menu">Menù / お品書き</a>
+  <a href="#gallery">Galleria / ギャラリー</a>
+  <a href="#access">Accesso / アクセス</a>
+  <a href="#reservation">Prenota / ご予約</a>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <!-- 太陽のSVG装飾 -->
+  <svg class="hero-sun" viewBox="0 0 100 100" aria-hidden="true">
+    <g fill="#e8a838" stroke="#a34a2c" stroke-width="1.5">
+      <circle cx="50" cy="50" r="20"/>
+      <g>
+        <path d="M50,5 L53,22 L47,22 Z"/>
+        <path d="M50,95 L53,78 L47,78 Z"/>
+        <path d="M5,50 L22,47 L22,53 Z"/>
+        <path d="M95,50 L78,47 L78,53 Z"/>
+        <path d="M18,18 L32,28 L28,32 Z"/>
+        <path d="M82,82 L68,72 L72,68 Z"/>
+        <path d="M18,82 L28,68 L32,72 Z"/>
+        <path d="M82,18 L72,28 L68,32 Z"/>
+      </g>
+    </g>
+    <g fill="#a8341c">
+      <circle cx="42" cy="45" r="1.8"/>
+      <circle cx="58" cy="45" r="1.8"/>
+      <path d="M42,56 Q50,62 58,56" fill="none" stroke="#a8341c" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+  </svg>
+
+  <div class="hero-frame fade-in">
+    <div class="hero-ribbon">Est. 2019 · Tokyo</div>
+    <p class="hero-ita">— Trattoria del Sud Italia —</p>
+    <h1 class="hero-title">SOLE</h1>
+    <p class="hero-ita-small"><em>il sapore del sole italiano</em></p>
+    <p class="hero-ja">太陽のように温かい、東京駅のイタリアン</p>
+    <div class="ornament">
+      <span class="ornament-line"></span>
+      <span class="ornament-star">✦</span>
+      <span class="ornament-line"></span>
+    </div>
+    <a href="#reservation" class="btn-hero">Prenota Subito</a>
+  </div>
+
+  <div class="hero-wave"></div>
+</section>
+
+<!-- ===== CONCEPT ===== -->
+<section class="concept" id="concept">
+  <div class="container">
+    <div class="concept-grid">
+      <div class="concept-img-wrap fade-in">
+        <div class="concept-img">
+          <img src="images/concept.jpg" alt="店内">
+        </div>
+        <div class="concept-sticker">
+          <span class="big">DAL<br>2019</span>
+          <span class="small">TRATTORIA</span>
+        </div>
+      </div>
+      <div class="concept-text fade-in">
+        <p class="eyebrow">Il Concetto</p>
+        <h3>食卓に、<br><em>イタリアの太陽</em>を。</h3>
+        <p class="concept-subtitle">Un pezzo di Napoli nel cuore di Tokyo.</p>
+        <p>Trattoria SOLEは「太陽」を意味するイタリア語。南イタリアの陽気さと温もりをそのまま東京に届けたい——そんな想いから生まれた一軒です。</p>
+        <p>旬の食材を活かしたシンプルなイタリア料理と、シェフが現地で出会ったワインの数々。気取らない雰囲気のなかで、大切な人との食事を心ゆくまでお楽しみください。</p>
+        <div class="concept-signature">Chef Michele, Napoli</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MENU ===== -->
+<section class="menu" id="menu">
+  <div class="container">
+    <div class="menu-header fade-in">
+      <p class="eyebrow">Il Menù</p>
+      <h2 class="display-title">Cucina <em>Autentica</em></h2>
+      <p class="jp-title">お品書き</p>
+      <div class="ornament">
+        <span class="ornament-line"></span>
+        <span class="ornament-star">✦</span>
+        <span class="ornament-line"></span>
+      </div>
+      <div class="menu-tabs">
+        <button class="menu-tab active" data-tab="lunch">Pranzo</button>
+        <button class="menu-tab" data-tab="dinner">Cena</button>
+      </div>
+    </div>
+
+    <!-- Lunch Panel -->
+    <div class="menu-panel active" id="panel-lunch">
+      <div class="menu-grid">
+        <div class="menu-category fade-in">
+          <div class="menu-category-header">
+            <h3>Pasta</h3>
+            <div class="cat-ja">パスタ</div>
+          </div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">本日のパスタ<em class="menu-item-ita">Pasta del Giorno</em></div>
+              <div class="menu-item-desc">シェフのおまかせ日替わり</div>
+            </div>
+            <div class="menu-item-price"><sup>¥</sup>1,280</div>
+          </div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">自家製ボロネーゼ<em class="menu-item-ita">Ragù alla Bolognese</em></div>
+              <div class="menu-item-desc">じっくり煮込んだラグーソース</div>
+            </div>
+            <div class="menu-item-price"><sup>¥</sup>1,380</div>
+          </div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">魚介のペスカトーレ<em class="menu-item-ita">Pescatore ai Frutti di Mare</em></div>
+              <div class="menu-item-desc">築地直送の新鮮魚介</div>
+            </div>
+            <div class="menu-item-price"><sup>¥</sup>1,480</div>
+          </div>
+        </div>
+        <div class="menu-category fade-in">
+          <div class="menu-category-header">
+            <h3>Set Menù</h3>
+            <div class="cat-ja">セットメニュー</div>
+          </div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">Aセット<em class="menu-item-ita">Set A — Pasta · Insalata · Bevanda</em></div>
+            </div>
+            <div class="menu-item-price"><sup>¥</sup>1,580</div>
+          </div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">Bセット<em class="menu-item-ita">Set B — Antipasto · Pasta · Insalata · Bevanda</em></div>
+            </div>
+            <div class="menu-item-price"><sup>¥</sup>1,980</div>
+          </div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">シェフのおまかせコース<em class="menu-item-ita">Menu Degustazione dello Chef</em></div>
+              <div class="menu-item-desc">前菜・パスタ・メイン・ドルチェ</div>
+            </div>
+            <div class="menu-item-price"><sup>¥</sup>3,500</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dinner Panel -->
+    <div class="menu-panel" id="panel-dinner">
+      <div class="menu-grid">
+        <div class="menu-category fade-in">
+          <div class="menu-category-header">
+            <h3>Pasta & Pizza</h3>
+            <div class="cat-ja">パスタ・ピッツァ</div>
+          </div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">自家製タリアテッレ ボロネーゼ<em class="menu-item-ita">Tagliatelle al Ragù</em></div>
+            </div>
+            <div class="menu-item-price"><sup>¥</sup>1,680</div>
+          </div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">カチョエペペ スパゲッティ<em class="menu-item-ita">Cacio e Pepe</em></div>
+              <div class="menu-item-desc">ペコリーノチーズと黒胡椒</div>
+            </div>
+            <div class="menu-item-price"><sup>¥</sup>1,480</div>
+          </div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">マルゲリータ D.O.C.<em class="menu-item-ita">Margherita D.O.C.</em></div>
+              <div class="menu-item-desc">水牛モッツァレラ</div>
+            </div>
+            <div class="menu-item-price"><sup>¥</sup>1,780</div>
+          </div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">クワトロフォルマッジ<em class="menu-item-ita">Quattro Formaggi</em></div>
+              <div class="menu-item-desc">4種チーズとはちみつ</div>
+            </div>
+            <div class="menu-item-price"><sup>¥</sup>1,880</div>
+          </div>
+        </div>
+        <div class="menu-category fade-in">
+          <div class="menu-category-header">
+            <h3>Dolce & Vino</h3>
+            <div class="cat-ja">ドルチェ・ワイン</div>
+          </div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">本日のティラミス<em class="menu-item-ita">Tiramisù della Casa</em></div>
+            </div>
+            <div class="menu-item-price"><sup>¥</sup>780</div>
+          </div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">パンナコッタ 季節のフルーツ<em class="menu-item-ita">Panna Cotta ai Frutti di Stagione</em></div>
+            </div>
+            <div class="menu-item-price"><sup>¥</sup>680</div>
+          </div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">グラスワイン（赤・白）<em class="menu-item-ita">Vino al Calice</em></div>
+              <div class="menu-item-desc">シェフ厳選イタリアワイン</div>
+            </div>
+            <div class="menu-item-price"><sup>¥</sup>780〜</div>
+          </div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">ボトルワイン<em class="menu-item-ita">Bottiglia di Vino</em></div>
+              <div class="menu-item-desc">常時30種以上</div>
+            </div>
+            <div class="menu-item-price"><sup>¥</sup>4,500〜</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="gallery-header fade-in">
+      <p class="eyebrow">La Galleria</p>
+      <h2 class="display-title">Momenti di <em>Sole</em></h2>
+      <p class="jp-title">ギャラリー</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item fade-in" data-src="images/gallery-01.jpg">
+        <img src="images/gallery-01.jpg" alt="パスタ">
+        <div class="gallery-item-caption">Pasta fatta in casa</div>
+      </div>
+      <div class="gallery-item fade-in" data-src="images/gallery-02.jpg">
+        <img src="images/gallery-02.jpg" alt="ピザ">
+        <div class="gallery-item-caption">Pizza Napoletana</div>
+      </div>
+      <div class="gallery-item fade-in" data-src="images/gallery-03.jpg">
+        <img src="images/gallery-03.jpg" alt="店内">
+        <div class="gallery-item-caption">Il nostro Salone</div>
+      </div>
+      <div class="gallery-item fade-in" data-src="images/gallery-04.jpg">
+        <img src="images/gallery-04.jpg" alt="ワイン">
+        <div class="gallery-item-caption">Vini selezionati</div>
+      </div>
+      <div class="gallery-item fade-in" data-src="images/gallery-05.jpg">
+        <img src="images/gallery-05.jpg" alt="テーブル">
+        <div class="gallery-item-caption">La tavola imbandita</div>
+      </div>
+      <div class="gallery-item fade-in" data-src="images/gallery-06.jpg">
+        <img src="images/gallery-06.jpg" alt="料理">
+        <div class="gallery-item-caption">Specialità della Casa</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">&times;</button>
+  <img src="" alt="" id="lightboxImg">
+</div>
+
+<!-- ===== ACCESS ===== -->
+<section class="access" id="access">
+  <div class="container">
+    <div class="fade-in">
+      <p class="eyebrow">L'Accesso</p>
+      <h2 class="display-title">Come <em>Arrivare</em></h2>
+      <p class="jp-title">アクセス</p>
+    </div>
+    <div class="access-grid">
+      <div class="access-info fade-in">
+        <dl>
+          <dt>Indirizzo</dt>
+          <dd>〒100-0005<br>東京都千代田区丸の内1-9-1<br>ソーレビル 1F</dd>
+          <dt>Stazione</dt>
+          <dd>JR東京駅 丸の内南口より徒歩3分</dd>
+          <dt>Orari</dt>
+          <dd>Pranzo 11:30〜14:30（L.O. 14:00）<br>Cena 17:30〜22:30（L.O. 21:30）</dd>
+          <dt>Chiuso</dt>
+          <dd>毎週月曜日（祝日の場合は翌火曜日）</dd>
+          <dt>Posti</dt>
+          <dd>テーブル32席 / カウンター6席 / テラス8席</dd>
+          <dt>Telefono</dt>
+          <dd>03-9876-5432</dd>
+        </dl>
+      </div>
+      <div class="map-wrapper fade-in">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3240.828!2d139.7630!3d35.6812!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188bfbd89f700b%3A0x277c49ba34ed38!2z5p2x5Lqs6aeF!5e0!3m2!1sja!2sjp!4v1" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RESERVATION ===== -->
+<section class="reserve" id="reservation">
+  <div class="container reserve-inner">
+    <div class="fade-in">
+      <p class="eyebrow">La Prenotazione</p>
+      <h2 class="display-title">Prenota il <em>Tavolo</em></h2>
+      <p class="jp-title">ご予約</p>
+      <p style="font-size:15px; color:var(--ink-soft); max-width:520px; margin:0 auto; line-height:1.9;">
+        お電話またはフォームにてご予約を承っております。<br>
+        <em style="font-family:var(--font-serif); color:var(--terracotta);">Vi aspettiamo con il sole nel cuore.</em>
+      </p>
+    </div>
+
+    <div class="reserve-phone-box fade-in">
+      <div class="reserve-phone">
+        <a href="tel:03-9876-5432">03-9876-5432</a>
+      </div>
+      <p class="reserve-phone-note">当日のご予約はお電話にてお願いいたします</p>
+    </div>
+
+    <div class="reserve-divider fade-in">oppure via modulo</div>
+
+    <form class="reserve-form fade-in" onsubmit="return false;">
+      <div class="form-group">
+        <label>Nome / お名前</label>
+        <input type="text" placeholder="中村 太郎">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Telefono / 電話番号</label>
+          <input type="tel" placeholder="090-1234-5678">
+        </div>
+        <div class="form-group">
+          <label>Email / メール</label>
+          <input type="email" placeholder="example@email.com">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Data / ご希望日時</label>
+          <input type="datetime-local">
+        </div>
+        <div class="form-group">
+          <label>Persone / 人数</label>
+          <select>
+            <option value="">選択してください</option>
+            <option>1名 / Una persona</option>
+            <option>2名 / Due persone</option>
+            <option>3名 / Tre persone</option>
+            <option>4名 / Quattro persone</option>
+            <option>5名以上 / Cinque o più</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Messaggio / ご要望</label>
+        <textarea placeholder="例: 卵アレルギーあり / 誕生日のサプライズをお願いしたい"></textarea>
+      </div>
+      <button type="submit" class="btn-form">Prenota</button>
+    </form>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-logo">SOLE</div>
+  <p class="footer-tagline">— Trattoria del Sud Italia —</p>
+  <p class="footer-info">東京都千代田区丸の内1-9-1 ソーレビル 1F</p>
+  <p class="footer-info">TEL: 03-9876-5432</p>
+  <p class="footer-info">Pranzo 11:30〜14:30 · Cena 17:30〜22:30 · 月曜定休</p>
+  <div class="footer-ornament">✦ ✦ ✦</div>
+  <p class="footer-copy">&copy; 2026 Trattoria SOLE · Con amore, dal sole.</p>
+</footer>
+
+<script>
+/* ===== HEADER SCROLL ===== */
+const header = document.getElementById('header');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 40) header.classList.add('scrolled');
+  else header.classList.remove('scrolled');
+});
+
+/* ===== HAMBURGER MENU ===== */
+const hamburger = document.getElementById('hamburger');
+const mobileNav = document.getElementById('mobileNav');
+const overlay = document.getElementById('mobileOverlay');
+
+function toggleMenu() {
+  hamburger.classList.toggle('active');
+  mobileNav.classList.toggle('open');
+  overlay.classList.toggle('show');
+}
+hamburger.addEventListener('click', toggleMenu);
+overlay.addEventListener('click', toggleMenu);
+mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  hamburger.classList.remove('active');
+  mobileNav.classList.remove('open');
+  overlay.classList.remove('show');
+}));
+
+/* ===== FADE-IN ===== */
+const faders = document.querySelectorAll('.fade-in');
+if ('IntersectionObserver' in window) {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  faders.forEach(el => obs.observe(el));
+  window.addEventListener('load', () => {
+    faders.forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight) el.classList.add('visible');
+    });
+  });
+} else {
+  faders.forEach(el => el.classList.add('visible'));
+}
+
+/* ===== MENU TABS ===== */
+document.querySelectorAll('.menu-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
+  });
+});
+
+/* ===== LIGHTBOX ===== */
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lightboxImg');
+
+document.querySelectorAll('.gallery-item[data-src]').forEach(item => {
+  item.addEventListener('click', () => {
+    lbImg.src = item.dataset.src;
+    lb.classList.add('active');
+  });
+});
+document.getElementById('lightboxClose').addEventListener('click', () => lb.classList.remove('active'));
+lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('active'); });
+
+/* ===== PARALLAX (hero sun + bg) ===== */
+const heroSun = document.querySelector('.hero-sun');
+const heroBg = document.querySelector('.hero-bg');
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  if (y < 900) {
+    if (heroSun) heroSun.style.transform = `translateY(${y * 0.3}px)`;
+    if (heroBg) heroBg.style.transform = `translateY(${y * 0.15}px) scale(1.05)`;
+  }
+});
+</script>
+</body>
+</html>
